@@ -51,12 +51,13 @@ def suggest_fixes(profile: DatasetProfile, df: pd.DataFrame | None = None) -> li
     # ---- 1. structure ------------------------------------------------------
     if profile.repeated_header_rows:
         add(Suggestion("drop_repeated_headers", 1, "Remove repeated header rows",
-                       f"{profile.repeated_header_rows} rows inside the data repeat the column names, "
-                       "usually from files that were pasted together. They break every numeric column.",
+                       (f"{profile.repeated_header_rows} row{'s' if profile.repeated_header_rows != 1 else ''} inside the data "
+                        f"repeat{'' if profile.repeated_header_rows != 1 else 's'} the column names, "
+                        "usually from files that were pasted together. They break every numeric column."),
                        "drop_repeated_header_rows", {}, severity="high", impact=profile.repeated_header_rows))
     if profile.empty_rows:
         add(Suggestion("drop_empty_rows", 1, "Remove empty rows",
-                       f"{profile.empty_rows} rows have no values at all.",
+                       f"{profile.empty_rows} row{'s' if profile.empty_rows != 1 else ''} with no values at all.",
                        "drop_empty_rows", {}, severity="medium", impact=profile.empty_rows))
     if out and df is not None:
         preview = df
@@ -96,8 +97,9 @@ def suggest_fixes(profile: DatasetProfile, df: pd.DataFrame | None = None) -> li
         # ---- 3. whitespace ------------------------------------------------
         if c.whitespace:
             add(Suggestion(f"trim::{c.name}", 3, f"Trim whitespace in '{c.name}'",
-                           f"{c.whitespace} values have leading, trailing or doubled spaces, so 'Delhi' and "
-                           "'Delhi ' count as different values.",
+                           (f"{c.whitespace} value{'s have' if c.whitespace != 1 else ' has'} leading, trailing or doubled "
+                            f"spaces, e.g. '{c.whitespace_example}', so it counts as different from "
+                            f"'{' '.join(c.whitespace_example.split())}'."),
                            "trim_whitespace", {"columns": [c.name]}, column=c.name, severity="low",
                            impact=c.whitespace))
         # ---- 4. placeholders ----------------------------------------------

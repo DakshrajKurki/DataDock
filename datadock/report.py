@@ -45,10 +45,10 @@ def key_columns(df: pd.DataFrame, profile: DatasetProfile, n: int = 5) -> list[d
 
     out = []
     for _, c, s in ranked[:n]:
-        miss = f"{100 * c.missing_rate:.1f}% missing"
+        miss = f"{100 * c.missing_rate:.1f}% missing" if c.missing_rate else "no gaps"
         flag = f"{c.name}_was_missing"
         if flag in df.columns and df[flag].any():
-            miss += f" ({int(df[flag].sum()):,} filled, see {flag})"
+            miss = f"{int(df[flag].sum()):,} gaps filled (flagged in {flag})"
         if pd.api.types.is_bool_dtype(s) or str(s.dtype) == "boolean":
             rate = s.mean()
             text = f"true/false; {100 * rate:.1f}% true, {miss}."

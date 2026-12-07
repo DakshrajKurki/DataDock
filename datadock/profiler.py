@@ -46,6 +46,7 @@ class ColumnProfile:
     stats: dict = field(default_factory=dict)
     outliers: int = 0
     whitespace: int = 0
+    whitespace_example: str = ""
     case_groups: dict = field(default_factory=dict)
     disguised_tokens: list = field(default_factory=list)
     date_formats: int = 0
@@ -199,7 +200,10 @@ def _numeric_stats(p: ColumnProfile, x: pd.Series):
 
 def _profile_text(p: ColumnProfile, s: pd.Series):
     stripped = s.str.strip()
-    p.whitespace = int((s != s.str.replace(r"\s+", " ", regex=True).str.strip()).sum())
+    ws_mask = s != s.str.replace(r"\s+", " ", regex=True).str.strip()
+    p.whitespace = int(ws_mask.sum())
+    if p.whitespace:
+        p.whitespace_example = str(s[ws_mask].iloc[0])[:40]
     lowered = stripped.str.casefold()
     is_tok = lowered.isin(_MISSING)
     p.disguised_missing = int(is_tok.sum())

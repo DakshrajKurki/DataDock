@@ -4,7 +4,7 @@
 
 [**Live demo**](https://datadock.streamlit.app) · Python · pandas · Streamlit · Plotly
 
-![Profile view](docs/profile.png)
+![DataDock](docs/landing.png)
 
 ---
 
@@ -42,9 +42,9 @@ python benchmarks/run_benchmark.py
 
 ## Screenshots
 
-| Review fixes | Results & export |
-|---|---|
-| ![Review](docs/review.png) | ![Results](docs/results.png) |
+| Profile | Review fixes | Results & export |
+|---|---|---|
+| ![Profile](docs/profile.png) | ![Review](docs/review.png) | ![Results](docs/results.png) |
 
 ## What it detects and fixes
 
