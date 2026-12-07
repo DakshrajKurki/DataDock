@@ -2,7 +2,7 @@
 
 **Self-service onboarding for messy CSV data.** Upload a client export, see exactly what's wrong with it, approve the fixes you want, and walk away with clean data, a before-and-after quality report, and a Python script that repeats the same cleaning on next month's file.
 
-[**Live demo**](https://YOUR-APP.streamlit.app) · Python · pandas · Streamlit · Plotly
+[**Live demo**](https://datadock.streamlit.app) · Python · pandas · Streamlit · Plotly
 
 ![Profile view](docs/profile.png)
 
@@ -175,7 +175,7 @@ It is kept optional because it is heavy and pins older pandas versions. DataDock
 1. Push this repo to GitHub.
 2. Go to [share.streamlit.io](https://share.streamlit.io) → **Create app** → pick the repo, branch `main`, main file `app.py`.
 3. Under **Advanced settings**, choose Python 3.12.
-4. Deploy, then put the URL at the top of this README.
+4. Deploy. This repo runs at https://datadock.streamlit.app.
 
 ## Limitations and next steps
 
